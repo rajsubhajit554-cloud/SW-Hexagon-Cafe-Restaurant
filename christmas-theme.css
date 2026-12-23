@@ -1,0 +1,252 @@
+/* ============================================================
+   AJ RESTAURANT & CAFE — CHRISTMAS EDITION THEME
+   Only keeps:
+   1. Twinkling fairy string lights under the navbar
+   2. Light & smooth Snowfall canvas animation
+   3. Swinging Christmas Bell + subtle festive glow on
+      preloader and food cards
+   ============================================================ */
+
+/* ---- 1. Snowfall Canvas (non-blocking, GPU-isolated) ---- */
+#xmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 950;
+    contain: strict;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* ---- 2. Twinkling Fairy String Lights Along Top of Navbar ---- */
+.xmas-lights-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 16px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 10px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1005;
+    contain: layout style paint;
+    transform: translateZ(0);
+}
+
+.xmas-lights-bar::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(35, 50, 42, 0.92);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.xmas-bulb {
+    position: relative;
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 55% 55%;
+    margin-top: 2px;
+    animation: xmasTwinkle 2.4s ease-in-out infinite;
+    flex-shrink: 0;
+    will-change: opacity, transform;
+}
+
+.xmas-bulb::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 3px;
+    border-radius: 1px;
+    background: #1E293B;
+}
+
+.xmas-bulb.red {
+    background: #DC2626;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 6px 1px rgba(220, 38, 38, 0.55), 0 0 10px rgba(185, 28, 28, 0.35);
+}
+
+.xmas-bulb.gold {
+    background: #D97706;
+    box-shadow: inset 0 1px 2px rgba(255, 245, 200, 0.7), 0 0 6px 1px rgba(217, 119, 6, 0.58), 0 0 10px rgba(180, 83, 9, 0.38);
+}
+
+.xmas-bulb.green {
+    background: #15803D;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 0 6px 1px rgba(21, 128, 61, 0.52), 0 0 10px rgba(22, 101, 52, 0.32);
+}
+
+.xmas-bulb.ice {
+    background: #0284C7;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 6px 1px rgba(2, 132, 199, 0.52), 0 0 10px rgba(3, 105, 161, 0.32);
+}
+
+@keyframes xmasTwinkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.42;
+        transform: scale(0.86);
+    }
+}
+
+/* ---- 3. Swinging Christmas Bell Animation ---- */
+.xmas-bell-badge {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 6px;
+    transform-origin: top center;
+    animation: xmasBellSwing 3.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(229, 193, 88, 0.7));
+    pointer-events: none;
+    vertical-align: middle;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+@keyframes xmasBellSwing {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(10deg); }
+}
+
+/* ---- 3b. Subtle Festive Glow on Preloader ---- */
+#preloader {
+    box-shadow: inset 0 0 140px rgba(22, 68, 48, 0.35), inset 0 0 70px rgba(185, 28, 44, 0.18);
+}
+
+#preloader::before,
+#preloader::after {
+    background: linear-gradient(90deg, transparent, #B91C2C, #FFE082, #16A34A, transparent) !important;
+}
+
+#preloader .loader-bar {
+    background: linear-gradient(90deg, #B91C2C, #FFE082, #22C55E) !important;
+    box-shadow: 0 0 14px rgba(255, 224, 130, 0.55);
+}
+
+/* ---- 3c. Subtle Festive Glow on Food Cards ---- */
+.food-menu-card {
+    transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease !important;
+}
+
+.food-menu-card:hover {
+    border-color: rgba(229, 193, 88, 0.55) !important;
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(185, 28, 44, 0.22),
+        0 0 12px rgba(229, 193, 88, 0.24) !important;
+}
+
+/* ---- Santa Sleigh Run Icon Size (keeps wide proportions crisp) ---- */
+.animated-football-header {
+    width: 96px !important;
+    height: 48px !important;
+    margin-top: -24px !important;
+}
+
+.animated-football-header img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* ---- Mobile Adjustments & Low-End GPU Performance ---- */
+@media (max-width: 768px) {
+    .animated-football-header {
+        width: 72px !important;
+        height: 36px !important;
+        margin-top: -18px !important;
+    }
+
+    .xmas-bell-badge {
+        width: 22px;
+        height: 22px;
+        margin-right: 4px;
+        filter: none;
+    }
+
+    .xmas-lights-bar {
+        top: 0;
+        padding: 0 4px;
+    }
+
+    .xmas-bulb {
+        width: 6px;
+        height: 8px;
+    }
+
+    /* Lighter single-layer bulb glow on mobile GPUs */
+    .xmas-bulb.red {
+        box-shadow: 0 0 4px 1px rgba(220, 38, 38, 0.52);
+    }
+
+    .xmas-bulb.gold {
+        box-shadow: 0 0 4px 1px rgba(217, 119, 6, 0.55);
+    }
+
+    .xmas-bulb.green {
+        box-shadow: 0 0 4px 1px rgba(21, 128, 61, 0.48);
+    }
+
+    .xmas-bulb.ice {
+        box-shadow: 0 0 4px 1px rgba(2, 132, 199, 0.50);
+    }
+
+    /* Remove expensive full-screen backdrop-filter blurs on budget mobile GPUs
+       while keeping the exact same dark translucent visual appearance */
+    .navbar,
+    .nav-links,
+    .menu-filter-dropdown-menu,
+    .review-card,
+    .contact-container,
+    .msg-panel,
+    .msg-panel-overlay,
+    .full-menu-modal-overlay,
+    .full-menu-modal-container {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    /* Reduce heavy hero backdrop blur cost */
+    .hero-bg::before {
+        filter: blur(8px) brightness(0.28) saturate(1.15) !important;
+    }
+
+    /* Stop dozens of infinite card float animations & extra VRAM layers on mobile */
+    .food-menu-card {
+        animation: none !important;
+        will-change: auto !important;
+        contain: layout style paint;
+    }
+
+    /* Skip layout/paint of off-screen sections until scrolled near */
+    .main-menu-section,
+    .reviews-section,
+    .contact-section,
+    footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 600px;
+    }
+}
+
+/* ---- Respect Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+    .xmas-bulb,
+    .xmas-bell-badge {
+        animation: none !important;
+    }
+}
