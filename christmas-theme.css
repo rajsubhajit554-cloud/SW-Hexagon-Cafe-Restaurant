@@ -13,11 +13,9 @@
     inset: 0;
     width: 100vw;
     height: 100vh;
+    background: transparent;
     pointer-events: none;
     z-index: 950;
-    contain: strict;
-    transform: translateZ(0);
-    will-change: transform;
 }
 
 /* ---- 2. Twinkling Fairy String Lights Along Top of Navbar ---- */

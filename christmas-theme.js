@@ -81,7 +81,7 @@
         canvas.setAttribute('aria-hidden', 'true');
         document.body.appendChild(canvas);
 
-        const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+        const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
         const isMobileInit = window.innerWidth < 768;
