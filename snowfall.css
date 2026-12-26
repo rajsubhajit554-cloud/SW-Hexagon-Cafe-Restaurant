@@ -1,0 +1,10 @@
+/* ---- Snowfall Canvas (non-blocking, GPU-isolated) ---- */
+#xmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    pointer-events: none;
+    z-index: 950;
+}

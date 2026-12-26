@@ -1,0 +1,92 @@
+/* ---- Playful Multicolored Hand-Drawn Header Text Style ---- */
+.rath-yatra-header-text.diwali-header-text {
+    font-family: 'Caveat Brush', 'Patrick Hand', cursive !important;
+    font-size: 1.75rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 1.5px !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    color: #1f2428 !important;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.14)) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.rath-yatra-header-text.diwali-header-text .hc {
+    display: inline-block;
+    color: var(--c, #ffffff);
+    transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.rath-yatra-header-text.diwali-header-text .hc-space {
+    display: inline-block;
+    width: 0.35em;
+}
+
+@media (max-width: 768px) {
+    .rath-yatra-header-text.diwali-header-text {
+        font-size: 1.2rem !important;
+        letter-spacing: 1px !important;
+    }
+}
+
+/* ---- Soft Feather Edge Wipe for Header Brand Name (.logo-text) ---- */
+.logo-text {
+    clip-path: none !important;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 42%, transparent 58%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 42%, transparent 58%, transparent 100%);
+    -webkit-mask-size: 260% 100%;
+    mask-size: 260% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    animation: revealTextWipeFeather 22s linear infinite !important;
+    will-change: mask-position, -webkit-mask-position, opacity;
+}
+
+/* Slow down synced header run icon & greeting text together */
+.animated-football-header {
+    animation-duration: 22s !important;
+}
+
+.rath-yatra-header-text {
+    animation-duration: 22s !important;
+}
+
+@keyframes revealTextWipeFeather {
+    0%,
+    3.3% {
+        -webkit-mask-position: 100% 0;
+        mask-position: 100% 0;
+        opacity: 0;
+    }
+
+    3.4% {
+        opacity: 1;
+    }
+
+    18%,
+    55% {
+        -webkit-mask-position: 0% 0;
+        mask-position: 0% 0;
+        opacity: 1;
+    }
+
+    57.1% {
+        -webkit-mask-position: 22% 0;
+        mask-position: 22% 0;
+        opacity: 1;
+    }
+
+    64.3%,
+    100% {
+        -webkit-mask-position: 100% 0;
+        mask-position: 100% 0;
+        opacity: 0;
+    }
+}

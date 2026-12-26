@@ -81,7 +81,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // Reveal Elements on Scroll (High-Performance IntersectionObserver without layout thrashing)
-const revealElements = document.querySelectorAll('.reviews-slider-container, .vibe-text, .contact-container, .main-menu-section');
+const revealElements = document.querySelectorAll('.reviews-slider-container, .contact-container, .main-menu-section');
 
 if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -107,49 +107,81 @@ if ('IntersectionObserver' in window) {
     });
 }
 
-// Banner Image Slider
-const bannerImages = document.querySelectorAll('.hero-bg img');
+// Banner Image/Video Slider
+const bannerImages = document.querySelectorAll('.hero-bg > img, .hero-bg > video');
 const leftZone = document.querySelector('.hero-nav-zone.left-zone');
 const rightZone = document.querySelector('.hero-nav-zone.right-zone');
 
 let currentImageIndex = 0;
 let lastDisplayedIndex = -1;
 let bannerInterval;
+let videoTransitionTriggered = false;
+let videoPauseTimer = null;
 
-function updateBannerBg(imgElement) {
+function updateBannerBg(el) {
     const bannerContainer = document.querySelector('.hero-bg');
-    if (bannerContainer && imgElement) {
-        bannerContainer.style.setProperty('--bg-image', `url("${imgElement.src}")`);
+    if (bannerContainer && el && el.tagName === 'IMG' && el.src) {
+        bannerContainer.style.setProperty('--bg-image', `url("${el.src}")`);
     }
 }
 
 function transitionToBannerImage(targetIndex) {
     if (targetIndex === lastDisplayedIndex) return;
     if (targetIndex < 0 || targetIndex >= bannerImages.length) return;
-    
-    bannerImages.forEach(img => {
-        img.classList.remove('active', 'prev');
+
+    const prevEl = (lastDisplayedIndex !== -1 && lastDisplayedIndex < bannerImages.length)
+        ? bannerImages[lastDisplayedIndex]
+        : null;
+
+    bannerImages.forEach(el => {
+        el.classList.remove('active', 'prev');
+        if (el.tagName === 'VIDEO' && el !== prevEl && el !== bannerImages[targetIndex]) {
+            el.pause();
+        }
     });
-    
-    if (lastDisplayedIndex !== -1 && lastDisplayedIndex < bannerImages.length) {
-        bannerImages[lastDisplayedIndex].classList.add('prev');
+
+    if (prevEl) {
+        prevEl.classList.add('prev');
+        // Let the video keep playing smoothly during the 1.5s fade-out, then pause it
+        if (prevEl.tagName === 'VIDEO') {
+            if (videoPauseTimer) clearTimeout(videoPauseTimer);
+            videoPauseTimer = setTimeout(() => {
+                if (!prevEl.classList.contains('active')) {
+                    prevEl.pause();
+                }
+            }, 1600);
+        }
     }
-    
-    bannerImages[targetIndex].classList.add('active');
-    updateBannerBg(bannerImages[targetIndex]);
+
+    const activeEl = bannerImages[targetIndex];
+    activeEl.classList.add('active');
+    if (activeEl.tagName === 'VIDEO') {
+        if (videoPauseTimer) {
+            clearTimeout(videoPauseTimer);
+            videoPauseTimer = null;
+        }
+        videoTransitionTriggered = false;
+        activeEl.currentTime = 0;
+        activeEl.play().catch(() => {});
+        stopBannerTimer();
+    }
+    updateBannerBg(activeEl);
     lastDisplayedIndex = targetIndex;
 }
 
 function rotateBanner() {
     if (bannerImages.length <= 1) return;
     const nextIndex = (currentImageIndex + 1) % bannerImages.length;
-    transitionToBannerImage(nextIndex);
     currentImageIndex = nextIndex;
+    transitionToBannerImage(nextIndex);
+    if (bannerImages[nextIndex].tagName !== 'VIDEO') {
+        startBannerTimer();
+    }
 }
 
 function startBannerTimer() {
     stopBannerTimer();
-    if (bannerImages.length > 1) {
+    if (bannerImages.length > 1 && bannerImages[currentImageIndex].tagName !== 'VIDEO') {
         bannerInterval = setInterval(rotateBanner, 5000);
     }
 }
@@ -157,14 +189,67 @@ function startBannerTimer() {
 function stopBannerTimer() {
     if (bannerInterval) {
         clearInterval(bannerInterval);
+        bannerInterval = null;
     }
 }
+
+// Start transitioning to the next banner image when a video has 2s left
+bannerImages.forEach((el, idx) => {
+    if (el.tagName !== 'VIDEO') return;
+    el.addEventListener('timeupdate', () => {
+        if (currentImageIndex !== idx || videoTransitionTriggered) return;
+        if (el.duration && isFinite(el.duration) && (el.duration - el.currentTime <= 2)) {
+            videoTransitionTriggered = true;
+            rotateBanner();
+        }
+    });
+    el.addEventListener('ended', () => {
+        if (currentImageIndex !== idx || videoTransitionTriggered) return;
+        videoTransitionTriggered = true;
+        rotateBanner();
+    });
+});
 
 if (bannerImages.length > 0) {
     transitionToBannerImage(0);
     startBannerTimer();
 }
 
+// Mobile finger swipe on hero banner (PC keeps left/right click zones)
+const heroSectionEl = document.querySelector('.hero');
+if (heroSectionEl && bannerImages.length > 1) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let isSwiping = false;
+    const SWIPE_THRESHOLD = 45;
+
+    heroSectionEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+    }, { passive: true });
+
+    heroSectionEl.addEventListener('touchend', (e) => {
+        if (!isSwiping || !e.changedTouches || e.changedTouches.length !== 1) return;
+        isSwiping = false;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        // Only trigger when horizontal swipe is dominant (so normal vertical scroll works untouched)
+        if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            const step = dx < 0 ? 1 : -1;
+            currentImageIndex = (currentImageIndex + step + bannerImages.length) % bannerImages.length;
+            transitionToBannerImage(currentImageIndex);
+            startBannerTimer();
+        }
+    }, { passive: true });
+
+    heroSectionEl.addEventListener('touchcancel', () => {
+        isSwiping = false;
+    }, { passive: true });
+}
+
+// PC click zones restored exactly as before
 if (leftZone && bannerImages.length > 1) {
     leftZone.addEventListener('click', () => {
         const prevIndex = (currentImageIndex - 1 + bannerImages.length) % bannerImages.length;
@@ -181,6 +266,32 @@ if (rightZone && bannerImages.length > 1) {
         transitionToBannerImage(currentImageIndex);
         startBannerTimer();
     });
+}
+
+// Pause hero video decoder when tab is hidden or scrolled out of view (saves RAM on 2GB phones)
+document.addEventListener('visibilitychange', () => {
+    const activeEl = bannerImages[currentImageIndex];
+    if (!activeEl || activeEl.tagName !== 'VIDEO') return;
+    if (document.hidden) {
+        activeEl.pause();
+    } else if (!heroSectionEl || heroSectionEl.getBoundingClientRect().bottom > 0) {
+        activeEl.play().catch(() => {});
+    }
+});
+
+if (heroSectionEl && 'IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const activeEl = bannerImages[currentImageIndex];
+            if (!activeEl || activeEl.tagName !== 'VIDEO') return;
+            if (entry.isIntersecting && !document.hidden) {
+                activeEl.play().catch(() => {});
+            } else {
+                activeEl.pause();
+            }
+        });
+    }, { threshold: 0.05 });
+    heroObserver.observe(heroSectionEl);
 }
 
 // Reviews Slider Animation

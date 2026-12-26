@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hexagon Cafe & Restaurant</title>
     <link rel="icon" type="image/png" href="assets/hexagon_logo.webp">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Playfair+Display:wght@400;600;700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=1.3">
-    <link rel="stylesheet" href="christmas-theme.css?v=1.2">
+    <link rel="stylesheet" href="styles.css?v=1.7">
+    <link rel="stylesheet" href="snowfall.css?v=1.0">
+    <link rel="stylesheet" href="girl-dog-run.css?v=2.0">
+    <link rel="stylesheet" href="header-style.css?v=1.0">
+    <link rel="stylesheet" href="mobile-perf.css?v=1.1">
 </head>
 <body class="no-scroll">
     <!-- Preloader Screen -->
@@ -25,14 +28,164 @@
         <div class="logo-container">
             <img src="assets/hexagon_logo.webp" alt="Hexagon Cafe & Restaurant Logo" class="logo-brand-img">
             <div class="logo-text-wrapper">
-                <span class="animated-football-header" title="Diwali Celebration">
-                    <img src="assets/christmas_run_icon.webp?v=2" alt="Santa Sleigh with Gifts"
-                        style="object-fit: contain; filter: none;">
+                <span class="animated-football-header" title="Girl Walking Dog">
+                    <svg class="gd-walk-svg" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <!-- Black & white striped tights pattern -->
+                            <pattern id="gdStripes" width="8" height="6" patternUnits="userSpaceOnUse">
+                                <rect width="8" height="3" fill="#2A2B26"/>
+                                <rect y="3" width="8" height="3" fill="#EFEBE0"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Soft ground contact shadows -->
+                        <ellipse class="gd-girl-shadow" cx="47" cy="96" rx="18" ry="2.8" fill="rgba(0,0,0,0.5)"/>
+                        <ellipse class="gd-dog-shadow" cx="102" cy="96" rx="22" ry="2.8" fill="rgba(0,0,0,0.5)"/>
+
+                        <!-- ==================== GIRL ==================== -->
+                        <!-- Back Leg (striped tights + brown ankle boot) -->
+                        <g class="gd-girl-leg-back">
+                            <rect x="42" y="65" width="6.5" height="23" rx="3" fill="url(#gdStripes)"/>
+                            <!-- Boot -->
+                            <path d="M41.5 85 L49.2 85 L49.5 91.5 L56.5 92.2 Q58.5 93 57.5 95 L41 95 Q39.8 94.5 40.5 92 Z" fill="#A67446"/>
+                            <path d="M41 94 L57.5 94.2" stroke="#6E4725" stroke-width="1.2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Front Leg (striped tights + brown ankle boot) -->
+                        <g class="gd-girl-leg-front">
+                            <rect x="44" y="65" width="6.5" height="23" rx="3" fill="url(#gdStripes)"/>
+                            <!-- Boot -->
+                            <path d="M43.5 85 L51.2 85 L51.5 91.5 L58.8 92.2 Q60.8 93 59.8 95 L43 95 Q41.8 94.5 42.5 92 Z" fill="#BC8654"/>
+                            <path d="M43 94 L59.8 94.2" stroke="#6E4725" stroke-width="1.2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Upper body group (bobs with each step) -->
+                        <g class="gd-girl-upper">
+                            <!-- Wavy dark brown hair behind head -->
+                            <g class="gd-girl-hair">
+                                <path d="M43 22 C35 23, 30 29, 32 35 C27 38, 28 45, 34 46 C37 49, 44 47, 46 41 Z" fill="#3B241A"/>
+                                <path d="M36 27 C32 31, 33 36, 36 40" stroke="#5A392B" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            </g>
+
+                            <!-- Striped knit sweater dress -->
+                            <path d="M41 37 L53 37 C56 44, 60 55, 62 67 L32 67 C34 55, 38 44, 41 37 Z" fill="#DEC8A4"/>
+                            <!-- Sweater stripes -->
+                            <path d="M38.8 43.5 L55.4 43.5 L56.8 47.5 L37.4 47.5 Z" fill="#363830"/>
+                            <path d="M36.1 51.5 L58.2 51.5 L59.6 55.5 L34.7 55.5 Z" fill="#363830"/>
+                            <path d="M33.4 60 L60.8 60 L62 67 L32 67 Z" fill="#2E3028"/>
+                            <!-- Ribbed hem & neck texture -->
+                            <rect x="41.5" y="36" width="11" height="4.5" rx="2" fill="#33352D"/>
+
+                            <!-- Girl face (side profile facing right) -->
+                            <circle cx="51" cy="27" r="9.2" fill="#F8D2BA"/>
+                            <!-- Nose -->
+                            <circle cx="59.8" cy="27.5" r="1.5" fill="#F0BEA0"/>
+                            <!-- Rosy cheek -->
+                            <circle cx="54.2" cy="30" r="2.7" fill="#E98872" opacity="0.55"/>
+                            <!-- Eye -->
+                            <circle cx="55.2" cy="25.5" r="1.35" fill="#241612"/>
+                            <!-- Tiny eyebrow & smile -->
+                            <path d="M53.5 22.8 Q55.2 21.8 56.8 22.7" stroke="#3B241A" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+                            <path d="M56.5 31.3 Q58 32 58.8 31" stroke="#A65E4D" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+
+                            <!-- Knit beanie hat -->
+                            <path d="M36 27 C34 17, 43 11, 52 14 C56 15.5, 58 18.5, 58.5 21.5 L39 29 Z" fill="#4E5142"/>
+                            <!-- Beanie ribbed brim -->
+                            <path d="M36 25.5 L57.5 18.5 L59 22.5 L38 29.8 Z" fill="#32342B"/>
+                            <path d="M40 25 L41 28.5 M44 23.8 L45 27.3 M48 22.4 L49 25.9 M52 21 L53 24.5" stroke="#828571" stroke-width="0.9" opacity="0.65"/>
+                            <!-- Pom-pom -->
+                            <g class="gd-girl-pompom">
+                                <circle cx="30" cy="18" r="5.2" fill="#636654"/>
+                                <circle cx="28.5" cy="16.5" r="2" fill="#7D806C" opacity="0.65"/>
+                            </g>
+
+                            <!-- Front arm holding leash -->
+                            <g class="gd-girl-arm">
+                                <path d="M49 41 L55 40 L63 54 L58 57 Z" fill="#DEC8A4"/>
+                                <path d="M50.5 44 L56 42.8 L57.8 46 L52.3 47.4 Z" fill="#363830"/>
+                                <path d="M54.5 50.8 L60.2 49.5 L62.2 53 L56.5 54.4 Z" fill="#363830"/>
+                                <!-- Little hand -->
+                                <circle cx="62" cy="56.5" r="3" fill="#F8D2BA"/>
+                            </g>
+                        </g>
+
+                        <!-- ==================== LEASH ==================== -->
+                        <path class="gd-leash" d="M62.5 57.5 C68 68, 76 74, 108 72.5" stroke="#7A4C2E" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+                        <!-- ==================== BLACK POODLE DOG ==================== -->
+                        <!-- Back-right & back-left legs -->
+                        <g class="gd-dog-leg-bl">
+                            <rect x="86.5" y="77" width="6.5" height="14" rx="3.2" fill="#1E1F21"/>
+                            <circle cx="89.8" cy="87" r="4.2" fill="#282A2E"/>
+                            <ellipse cx="91" cy="94" rx="3.3" ry="1.8" fill="#17181A"/>
+                        </g>
+                        <g class="gd-dog-leg-br">
+                            <rect x="90" y="77" width="6.5" height="14" rx="3.2" fill="#17181A"/>
+                            <circle cx="93.2" cy="87" r="4.2" fill="#232528"/>
+                            <ellipse cx="94.5" cy="94" rx="3.3" ry="1.8" fill="#111214"/>
+                        </g>
+
+                        <!-- Front-right & front-left legs -->
+                        <g class="gd-dog-leg-fr">
+                            <rect x="111.5" y="77" width="6.2" height="14" rx="3.1" fill="#1E1F21"/>
+                            <circle cx="114.6" cy="87" r="4.1" fill="#2C2E33"/>
+                            <ellipse cx="115.8" cy="94" rx="3.2" ry="1.8" fill="#17181A"/>
+                        </g>
+                        <g class="gd-dog-leg-fl">
+                            <rect x="108" y="77" width="6.2" height="14" rx="3.1" fill="#17181A"/>
+                            <circle cx="111.2" cy="87" r="4.1" fill="#232528"/>
+                            <ellipse cx="112.4" cy="94" rx="3.2" ry="1.8" fill="#111214"/>
+                        </g>
+
+                        <!-- Poodle Body Group -->
+                        <g class="gd-dog-body">
+                            <!-- Fluffy wagging tail -->
+                            <g class="gd-dog-tail">
+                                <circle cx="82" cy="71" r="4.5" fill="#26282C"/>
+                                <circle cx="80" cy="69" r="3" fill="#32353A"/>
+                            </g>
+
+                            <!-- Fluffy torso -->
+                            <ellipse cx="101" cy="77" rx="15.5" ry="9" fill="#1E2023"/>
+                            <circle cx="92" cy="74" r="7" fill="#25272B"/>
+                            <circle cx="101" cy="72.5" r="7.5" fill="#2A2C30"/>
+                            <circle cx="110" cy="74" r="7.5" fill="#2F3237"/>
+                            <!-- Soft highlight puffs -->
+                            <circle cx="108" cy="71.5" r="3.5" fill="#464A52" opacity="0.55"/>
+
+                            <!-- Brown collar with polka dots -->
+                            <path d="M107 71.5 Q113 75 119 71.5" stroke="#8C5230" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                            <circle cx="109.5" cy="72.6" r="0.85" fill="#F5E5C8"/>
+                            <circle cx="113" cy="73.3" r="0.85" fill="#F5E5C8"/>
+                            <circle cx="116.5" cy="72.6" r="0.85" fill="#F5E5C8"/>
+
+                            <!-- Fluffy head & ears -->
+                            <g class="gd-dog-head">
+                                <!-- Snout -->
+                                <ellipse cx="123" cy="64" rx="5.5" ry="4" fill="#26282C"/>
+                                <!-- Cute black nose -->
+                                <circle cx="127.8" cy="63" r="1.6" fill="#0B0B0C"/>
+                                <!-- Head puff -->
+                                <circle cx="117" cy="62" r="7.2" fill="#232528"/>
+                                <!-- Curly top crown -->
+                                <circle cx="115" cy="56" r="4.8" fill="#32353A"/>
+                                <circle cx="119" cy="57" r="3.8" fill="#3D4047"/>
+                                <!-- Floppy curly ear -->
+                                <g class="gd-dog-ear">
+                                    <ellipse cx="112" cy="65" rx="4.2" ry="7.2" fill="#1A1B1E"/>
+                                    <circle cx="111.5" cy="69" r="3.2" fill="#25272B"/>
+                                </g>
+                                <!-- Eye -->
+                                <circle cx="120.5" cy="61.5" r="1.25" fill="#08080A"/>
+                                <circle cx="120.9" cy="61.1" r="0.45" fill="#FFFFFF"/>
+                            </g>
+                        </g>
+                    </svg>
                 </span>
                 <span class="logo-text">Hexagon Cafe & Restaurant</span>
             </div>
         </div>
-        <span class="rath-yatra-header-text diwali-header-text">MERRY CHRISTMAS</span>
+        <span class="rath-yatra-header-text diwali-header-text" aria-label="HAPPY NEW YEAR"><span class="hc" style="--c:#C82E22;--r:-4deg;--y:-1px">H</span><span class="hc" style="--c:#2D5FA8;--r:3deg;--y:1px">A</span><span class="hc" style="--c:#C97208;--r:-2deg;--y:0px">P</span><span class="hc" style="--c:#B52873;--r:4deg;--y:-1px">P</span><span class="hc" style="--c:#1A7E9E;--r:-3deg;--y:1px">Y</span><span class="hc-space"></span><span class="hc" style="--c:#C63A1A;--r:2deg;--y:-1px">N</span><span class="hc" style="--c:#B89200;--r:-4deg;--y:1px">E</span><span class="hc" style="--c:#107E6C;--r:3deg;--y:0px">W</span><span class="hc-space"></span><span class="hc" style="--c:#1A5CA8;--r:-3deg;--y:-1px">Y</span><span class="hc" style="--c:#257845;--r:4deg;--y:1px">E</span><span class="hc" style="--c:#BE2058;--r:-2deg;--y:0px">A</span><span class="hc" style="--c:#B88000;--r:3deg;--y:-1px">R</span></span>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#menu">Menu</a></li>
@@ -49,10 +202,10 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-bg banner-box">
-            <img src="assets/banner/christmas_banner_1.webp" alt="Merry Christmas Banner" class="active">
-            <img src="assets/banner/banner_1.webp" alt="Hexagon Cafe & Restaurant Banner 1">
-            <img src="assets/banner/banner_2.webp" alt="Hexagon Cafe & Restaurant Banner 2">
-            <img src="assets/banner/banner_3.webp" alt="Hexagon Cafe & Restaurant Banner 3">
+            <video src="assets/banner/hello-2027-banner.webm" class="hero-video active" autoplay muted loop playsinline aria-label="Hello 2027 Banner"></video>
+            <img src="assets/banner/banner_1.webp" alt="Hexagon Cafe & Restaurant Banner 1" decoding="async">
+            <img src="assets/banner/banner_2.webp" alt="Hexagon Cafe & Restaurant Banner 2" loading="lazy" decoding="async">
+            <img src="assets/banner/banner_3.webp" alt="Hexagon Cafe & Restaurant Banner 3" loading="lazy" decoding="async">
             <div class="overlay"></div>
         </div>
         <!-- Click/Hover Zones for Banner Control -->
@@ -2430,46 +2583,46 @@
         <div class="reviews-slider-container">
             <div class="reviews-slider">
                 <div class="review-slide active">
-                    <img src="assets/review/review_1.webp" alt="Customer Review 1">
+                    <img src="assets/review/review_1.webp" alt="Customer Review 1" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_2.webp" alt="Customer Review 2">
+                    <img src="assets/review/review_2.webp" alt="Customer Review 2" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_3.webp" alt="Customer Review 3">
+                    <img src="assets/review/review_3.webp" alt="Customer Review 3" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_4.webp" alt="Customer Review 4">
+                    <img src="assets/review/review_4.webp" alt="Customer Review 4" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_5.webp" alt="Customer Review 5">
+                    <img src="assets/review/review_5.webp" alt="Customer Review 5" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_6.webp" alt="Customer Review 6">
+                    <img src="assets/review/review_6.webp" alt="Customer Review 6" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_7.webp" alt="Customer Review 7">
+                    <img src="assets/review/review_7.webp" alt="Customer Review 7" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
                     <img src="assets/banner/banner_1.webp" alt="Customer Review 8">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_8.webp" alt="Customer Review 9">
+                    <img src="assets/review/review_8.webp" alt="Customer Review 9" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_9.webp" alt="Customer Review 10">
+                    <img src="assets/review/review_9.webp" alt="Customer Review 10" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_10.webp" alt="Customer Review 11">
+                    <img src="assets/review/review_10.webp" alt="Customer Review 11" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_11.webp" alt="Customer Review 12">
+                    <img src="assets/review/review_11.webp" alt="Customer Review 12" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_12.webp" alt="Customer Review 13">
+                    <img src="assets/review/review_12.webp" alt="Customer Review 13" loading="lazy" decoding="async">
                 </div>
                 <div class="review-slide">
-                    <img src="assets/review/review_13.webp" alt="Customer Review 14">
+                    <img src="assets/review/review_13.webp" alt="Customer Review 14" loading="lazy" decoding="async">
                 </div>
             </div>
             
@@ -5013,7 +5166,7 @@
         </form>
         <div class="msg-status-container" id="msg-status-container"></div>
     </div>
-    <script src="script.js?v=1.4"></script>
-    <script src="christmas-theme.js?v=1.1"></script>
+    <script src="script.js?v=2.1"></script>
+    <script src="snowfall.js?v=1.0"></script>
     </body>
 </html>

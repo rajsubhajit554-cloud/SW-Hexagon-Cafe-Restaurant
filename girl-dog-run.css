@@ -1,0 +1,316 @@
+/* ---- Articulated Realistic Walking Girl & Dog Animation (Light Header) ---- */
+.animated-football-header {
+    width: 86px !important;
+    height: 60px !important;
+    margin-top: -30px !important;
+}
+
+.gd-walk-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+}
+
+/* ---------- Rich Classic Colors for Light Navbar ---------- */
+/* Girl hair -> rich dark chestnut */
+.gd-girl-hair path:first-child {
+    fill: #4A2B1D;
+}
+.gd-girl-hair path:last-child {
+    stroke: #6E4530;
+}
+
+/* Girl beanie -> classic olive */
+.gd-girl-upper > path[fill="#4E5142"] {
+    fill: #556140;
+}
+.gd-girl-upper > path[fill="#32342B"] {
+    fill: #3A422B;
+}
+.gd-girl-pompom circle:first-child {
+    fill: #6E7B54;
+}
+.gd-girl-pompom circle:last-child {
+    fill: #8E9C70;
+}
+
+/* Girl sweater -> warm beige + dark/maroon accent stripes */
+.gd-girl-upper > path[fill="#DEC8A4"],
+.gd-girl-arm path[fill="#DEC8A4"] {
+    fill: #E6CFA8;
+}
+.gd-girl-upper > path[fill="#363830"],
+.gd-girl-upper > path[fill="#2E3028"],
+.gd-girl-upper > rect[fill="#33352D"],
+.gd-girl-arm path[fill="#363830"] {
+    fill: #6E2934;
+}
+
+/* Striped tights */
+.gd-walk-svg #gdStripes rect:first-child {
+    fill: #2B2D28;
+}
+.gd-walk-svg #gdStripes rect:last-child {
+    fill: #EFEBE0;
+}
+
+/* Boots -> classic brown */
+.gd-girl-leg-back path[fill="#A67446"] {
+    fill: #8B5B32;
+}
+.gd-girl-leg-front path[fill="#BC8654"] {
+    fill: #A46E3F;
+}
+
+/* Leash -> saddle brown */
+.gd-leash {
+    stroke: #7A4C2E;
+    stroke-width: 2.0;
+}
+
+/* Poodle Dog -> classic dark charcoal fur crisp on light header */
+.gd-dog-leg-bl rect,
+.gd-dog-leg-fl rect,
+.gd-dog-leg-br rect,
+.gd-dog-leg-fr rect {
+    fill: #24262B;
+}
+.gd-dog-leg-bl circle,
+.gd-dog-leg-fl circle,
+.gd-dog-leg-br circle,
+.gd-dog-leg-fr circle {
+    fill: #2E3138;
+}
+.gd-dog-leg-bl ellipse,
+.gd-dog-leg-fl ellipse,
+.gd-dog-leg-br ellipse,
+.gd-dog-leg-fr ellipse {
+    fill: #181A1D;
+}
+.gd-dog-body ellipse[fill="#1E2023"] {
+    fill: #26282E;
+}
+.gd-dog-body circle[fill="#25272B"],
+.gd-dog-body circle[fill="#2A2C30"],
+.gd-dog-body circle[fill="#2F3237"] {
+    fill: #30333A;
+}
+.gd-dog-body circle[fill="#464A52"] {
+    fill: #4B4F59;
+    opacity: 0.6;
+}
+.gd-dog-tail circle:first-child {
+    fill: #2C2F36;
+}
+.gd-dog-tail circle:last-child {
+    fill: #3B3E47;
+}
+.gd-dog-head ellipse[fill="#26282C"],
+.gd-dog-head circle[fill="#232528"] {
+    fill: #292C33;
+}
+.gd-dog-head circle[fill="#32353A"],
+.gd-dog-head circle[fill="#3D4047"] {
+    fill: #393C45;
+}
+.gd-dog-ear ellipse {
+    fill: #1E2025;
+}
+.gd-dog-ear circle {
+    fill: #282B31;
+}
+.gd-dog-body path[stroke="#8C5230"] {
+    stroke: #9E5629;
+}
+
+/* ---------- Girl Walk Cycle (0.95s calm stride) ---------- */
+.gd-girl-upper {
+    transform-origin: 48px 54px;
+    animation: gdGirlBob 0.475s ease-in-out infinite;
+}
+
+.gd-girl-hair {
+    transform-origin: 44px 36px;
+    animation: gdHairSway 0.95s ease-in-out infinite;
+}
+
+.gd-girl-pompom {
+    transform-origin: 28px 18px;
+    animation: gdPomBob 0.475s ease-in-out infinite;
+}
+
+.gd-girl-leg-front {
+    transform-origin: 47px 66px;
+    animation: gdLegFront 0.95s ease-in-out infinite;
+}
+
+.gd-girl-leg-back {
+    transform-origin: 45px 66px;
+    animation: gdLegBack 0.95s ease-in-out infinite;
+}
+
+.gd-girl-arm {
+    transform-origin: 51px 42px;
+    animation: gdArmSwing 0.95s ease-in-out infinite;
+}
+
+.gd-girl-shadow {
+    transform-origin: 47px 96px;
+    animation: gdShadowBob 0.475s ease-in-out infinite;
+}
+
+/* ---------- Poodle Dog Walk Cycle (0.72s calm trot) ---------- */
+.gd-dog-body {
+    transform-origin: 102px 76px;
+    animation: gdDogBob 0.36s ease-in-out infinite;
+}
+
+.gd-dog-head {
+    transform-origin: 115px 68px;
+    animation: gdDogHeadBob 0.72s ease-in-out infinite;
+}
+
+.gd-dog-tail {
+    transform-origin: 84px 74px;
+    animation: gdDogTailWag 0.45s ease-in-out infinite;
+}
+
+.gd-dog-ear {
+    transform-origin: 113px 61px;
+    animation: gdDogEarFlop 0.72s ease-in-out infinite;
+}
+
+.gd-dog-leg-fl {
+    transform-origin: 111px 79px;
+    animation: gdDogLegA 0.72s ease-in-out infinite;
+}
+
+.gd-dog-leg-fr {
+    transform-origin: 114px 79px;
+    animation: gdDogLegB 0.72s ease-in-out infinite;
+}
+
+.gd-dog-leg-bl {
+    transform-origin: 89px 79px;
+    animation: gdDogLegB 0.72s ease-in-out infinite;
+}
+
+.gd-dog-leg-br {
+    transform-origin: 93px 79px;
+    animation: gdDogLegA 0.72s ease-in-out infinite;
+}
+
+.gd-dog-shadow {
+    transform-origin: 102px 96px;
+    animation: gdShadowBob 0.36s ease-in-out infinite;
+}
+
+/* ---------- Dynamic Leash Sway ---------- */
+.gd-leash {
+    transform-origin: 64px 56px;
+    animation: gdLeashSway 0.95s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes gdLegFront {
+    0%, 100% { transform: rotate(-22deg); }
+    50%      { transform: rotate(22deg); }
+}
+
+@keyframes gdLegBack {
+    0%, 100% { transform: rotate(22deg); }
+    50%      { transform: rotate(-22deg); }
+}
+
+@keyframes gdGirlBob {
+    0%, 100% { transform: translateY(0px) rotate(1.2deg); }
+    50%      { transform: translateY(-3px) rotate(-0.8deg); }
+}
+
+@keyframes gdHairSway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(5deg); }
+}
+
+@keyframes gdPomBob {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-2.5px); }
+}
+
+@keyframes gdArmSwing {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(5deg); }
+}
+
+@keyframes gdDogLegA {
+    0%, 100% { transform: rotate(-26deg); }
+    50%      { transform: rotate(26deg); }
+}
+
+@keyframes gdDogLegB {
+    0%, 100% { transform: rotate(26deg); }
+    50%      { transform: rotate(-26deg); }
+}
+
+@keyframes gdDogBob {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-2.2px); }
+}
+
+@keyframes gdDogHeadBob {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(4deg); }
+}
+
+@keyframes gdDogTailWag {
+    0%, 100% { transform: rotate(-18deg); }
+    50%      { transform: rotate(20deg); }
+}
+
+@keyframes gdDogEarFlop {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(6deg); }
+}
+
+@keyframes gdLeashSway {
+    0%, 100% { transform: rotate(-2deg) scaleY(1.03); }
+    50%      { transform: rotate(2deg) scaleY(0.95); }
+}
+
+@keyframes gdShadowBob {
+    0%, 100% { transform: scaleX(1.05); opacity: 0.45; }
+    50%      { transform: scaleX(0.88); opacity: 0.28; }
+}
+
+/* ---------- Mobile Sizing ---------- */
+@media (max-width: 768px) {
+    .animated-football-header {
+        width: 62px !important;
+        height: 44px !important;
+        margin-top: -22px !important;
+    }
+}
+
+/* ---------- Respect Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .gd-girl-upper,
+    .gd-girl-hair,
+    .gd-girl-pompom,
+    .gd-girl-leg-front,
+    .gd-girl-leg-back,
+    .gd-girl-arm,
+    .gd-girl-shadow,
+    .gd-dog-body,
+    .gd-dog-head,
+    .gd-dog-tail,
+    .gd-dog-ear,
+    .gd-dog-leg-fl,
+    .gd-dog-leg-fr,
+    .gd-dog-leg-bl,
+    .gd-dog-leg-br,
+    .gd-dog-shadow,
+    .gd-leash {
+        animation: none !important;
+    }
+}

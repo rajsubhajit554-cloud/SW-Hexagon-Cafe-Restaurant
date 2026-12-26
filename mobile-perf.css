@@ -1,0 +1,86 @@
+/* ============================================================
+   LOW-RAM (2GB) MOBILE PERFORMANCE OPTIMIZATIONS
+   Keeps the exact same visual look & animations while cutting
+   GPU/VRAM and memory usage significantly on budget phones.
+   ============================================================ */
+
+/* GPU layer isolation for smooth compositing */
+#xmas-snow-canvas {
+    contain: strict;
+    will-change: transform;
+}
+
+.hero {
+    contain: layout style paint;
+}
+
+@media (max-width: 768px) {
+    /* Mobile uses finger swipe instead of left/right click zones */
+    .hero {
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .hero-nav-zone {
+        pointer-events: none;
+    }
+
+    /* Remove expensive full-screen backdrop-filter blurs on budget mobile GPUs
+       while keeping the exact same light translucent visual appearance */
+    .navbar,
+    .nav-links,
+    .menu-filter-dropdown-menu,
+    .contact-container,
+    .msg-panel,
+    .msg-panel-overlay,
+    .full-menu-modal-overlay,
+    .full-menu-modal-container {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .navbar {
+        background: rgba(248, 246, 240, 0.97) !important;
+    }
+
+    .nav-links {
+        background: rgba(248, 246, 240, 0.98) !important;
+    }
+
+    .menu-filter-dropdown-menu {
+        background: rgba(18, 18, 18, 0.98) !important;
+    }
+
+    /* Reduce heavy full-width hero backdrop blur cost (looks the same on phone) */
+    .hero-bg::before {
+        filter: blur(8px) brightness(0.28) saturate(1.2) !important;
+        transform: translateZ(0);
+    }
+
+    /* Stop dozens of simultaneous off-screen card float animations & extra VRAM layers */
+    .food-menu-card {
+        animation: none !important;
+        will-change: auto !important;
+        contain: layout style paint;
+    }
+
+    /* Lighter drop-shadow on small mobile GPU for walking girl & dog */
+    .gd-walk-svg {
+        filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.22)) !important;
+    }
+
+    /* Skip layout/paint & bitmap caching of off-screen sections until scrolled near */
+    .main-menu-section,
+    .reviews-section,
+    .contact-section,
+    footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 600px;
+    }
+
+    /* Avoid holding extra blur/shadow layers for images inside horizontal scroll */
+    .food-card-img-box img {
+        content-visibility: auto;
+    }
+}

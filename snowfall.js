@@ -1,75 +1,5 @@
-/* ============================================================
-   AJ RESTAURANT & CAFE — CHRISTMAS EDITION INTERACTIVE THEME
-   Only keeps:
-   1. Twinkling fairy string lights under the navbar
-   2. Light & smooth Snowfall canvas animation
-   3. Swinging Christmas Bell next to the navbar greeting
-      (preloader & food card festive glow handled in CSS)
-   ============================================================ */
-
 (function () {
     'use strict';
-
-    function initSantaRunIcon() {
-        const runIcon = document.querySelector('.animated-football-header img');
-        if (!runIcon) return;
-
-        runIcon.src = 'assets/christmas_run_icon.webp?v=2';
-        runIcon.alt = 'Santa Sleigh with Gifts';
-        runIcon.style.objectFit = 'contain';
-        runIcon.style.filter = 'none';
-    }
-
-    function initChristmasBell() {
-        const greetingEl = document.querySelector('.rath-yatra-header-text, .diwali-header-text');
-        if (!greetingEl || greetingEl.querySelector('.xmas-bell-badge')) {
-            return;
-        }
-
-        const bellImg = document.createElement('img');
-        bellImg.src = 'assets/christmas_bell_icon.webp';
-        bellImg.alt = 'Christmas Bell';
-        bellImg.className = 'xmas-bell-badge';
-
-        // Prepend inside the centered greeting element so the bell stays aligned with "Welcome"
-        greetingEl.prepend(bellImg);
-    }
-
-    function initNavbarLights() {
-        const navbar = document.querySelector('.navbar');
-        if (!navbar || navbar.querySelector('.xmas-lights-bar')) return;
-
-        const bar = document.createElement('div');
-        bar.className = 'xmas-lights-bar';
-        bar.setAttribute('aria-hidden', 'true');
-
-        const colors = ['red', 'gold', 'green', 'ice'];
-
-        function populateBulbs() {
-            bar.innerHTML = '';
-            const isMobile = window.innerWidth < 768;
-            const spacing = isMobile ? 54 : 46;
-            const maxBulbs = isMobile ? 16 : 36;
-            const count = Math.max(8, Math.min(maxBulbs, Math.floor(window.innerWidth / spacing)));
-            const frag = document.createDocumentFragment();
-            for (let i = 0; i < count; i++) {
-                const bulb = document.createElement('span');
-                bulb.className = 'xmas-bulb ' + colors[i % colors.length];
-                bulb.style.animationDelay = ((i * 0.28) % 2.4).toFixed(2) + 's';
-                frag.appendChild(bulb);
-            }
-            bar.appendChild(frag);
-        }
-
-        populateBulbs();
-        navbar.appendChild(bar);
-
-        let resizeTimer;
-        window.addEventListener('resize', function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(populateBulbs, 250);
-        });
-    }
 
     function initSnowfall() {
         const prefersReduced = window.matchMedia &&
@@ -172,9 +102,9 @@
             }
 
             // Batched draws: 2 fill calls total instead of N per frame
-            ctx.fillStyle = 'rgba(248, 250, 252, 0.48)';
+            ctx.fillStyle = 'rgba(120, 165, 210, 0.55)';
             drawBucket(false);
-            ctx.fillStyle = 'rgba(248, 250, 252, 0.82)';
+            ctx.fillStyle = 'rgba(120, 165, 210, 0.85)';
             drawBucket(true);
         }
 
@@ -202,16 +132,9 @@
         start();
     }
 
-    function init() {
-        initSantaRunIcon();
-        initChristmasBell();
-        initNavbarLights();
-        initSnowfall();
-    }
-
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', initSnowfall);
     } else {
-        init();
+        initSnowfall();
     }
 })();
